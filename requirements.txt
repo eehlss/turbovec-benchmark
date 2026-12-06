@@ -1,0 +1,6 @@
+numpy
+faiss-cpu
+turbovec==1.1.2
+psutil
+pyarrow
+matplotlib

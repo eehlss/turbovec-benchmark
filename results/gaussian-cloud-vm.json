@@ -1,0 +1,68 @@
+{
+  "nproc": 8,
+  "n": 100000,
+  "dim": 768,
+  "nq": 200,
+  "k": 10,
+  "seed": 42,
+  "note": "Synthetic i.i.d. Gaussian, L2-normalized (isotropic). turbovec issue #370 reports this distribution can lose to FAISS PQ; project marketing uses real OpenAI/GloVe embeddings.",
+  "packages": {
+    "turbovec": "1.1.2",
+    "faiss": "1.16.1",
+    "numpy": "2.5.5"
+  },
+  "indexes": {
+    "faiss_flat_ip": {
+      "add_s": 1.901,
+      "search_batch_s": 0.257,
+      "recall@10": 1.0,
+      "rss_mb": 640.8
+    },
+    "turbovec_4bit": {
+      "add_s": 1.903,
+      "search_batch_200q_median_s": 0.0075,
+      "search_batch_per_query_ms": 0.037,
+      "search_single_median_ms": 0.151,
+      "recall@10": 0.6765,
+      "write_s": 0.083,
+      "index_file_mb": 37.8,
+      "rss_mb": 735.1
+    },
+    "faiss_pqfastscan_4bit": {
+      "factory": "IndexPQFastScan(dim=768, m=768, nbits=4)",
+      "train_n": 20000,
+      "train_s": 1.414,
+      "add_s": 1.852,
+      "search_batch_200q_median_s": 0.0459,
+      "search_batch_per_query_ms": 0.229,
+      "search_single_median_ms": 1.259,
+      "recall@10": 0.69,
+      "write_s": 0.021,
+      "index_file_mb": 36.67,
+      "rss_mb": 776.0
+    },
+    "faiss_indexpq_4bit_equiv": {
+      "factory": "IndexPQ(dim=768, m=384, nbits=8)",
+      "train_n": 20000,
+      "train_s": 41.829,
+      "add_s": 0.847,
+      "search_batch_200q_median_s": 0.8029,
+      "search_batch_per_query_ms": 4.014,
+      "recall@10": 0.723,
+      "rss_mb": 813.4
+    }
+  },
+  "errors": [],
+  "faiss_avx": {
+    "avx2": true
+  },
+  "faiss_compile_options": "OPTIMIZE DD AVX2 AVX512 AVX512_SPR AVX512_VPOPCNT ",
+  "rss_start_mb": 44.3,
+  "rss_after_data_mb": 345.4,
+  "float32_corpus_mb": 292.97,
+  "speedup_tv_vs_fastscan_single": 8.34,
+  "speedup_tv_vs_fastscan_batch": 6.19,
+  "rss_end_mb": 813.4,
+  "when_utc3": "2026-12-06 03:56 +03",
+  "hardware": "Cloud x86 VM (8 vCPU Intel Xeon, Linux)"
+}

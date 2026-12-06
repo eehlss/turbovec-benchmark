@@ -1,0 +1,12 @@
+Code: MIT (see LICENSE).
+Results, charts and prose (results/, charts/, docs/, blog/, social/, README.md): CC BY 4.0 -
+please credit "Dr. Emeka Patrick Chukwuka, ALAFIAAI".
+
+Third-party material keeps its own license and terms:
+- turbovec (https://github.com/RyanCodrai/turbovec): MIT. Not included here; installed from PyPI.
+- TurboQuant (Zandieh et al., arXiv:2504.19874, Google Research): the method turbovec implements. This repo is not affiliated with Google or with the turbovec author.
+- FAISS: MIT.
+- Data: Qdrant/dbpedia-entities-openai3-text-embedding-3-large-1536-100K on Hugging Face (public). It holds OpenAI text-embedding-3-large
+  vectors (reduced to 1536 dimensions) of DBpedia entity texts. Credit: Qdrant. DBpedia content is CC BY-SA 3.0. The embeddings are NOT
+  redistributed in this repository; bench/prepare_data.py downloads them from Hugging Face and keeps only the vectors.
+NO CLINICAL, PATIENT OR PERSONAL DATA WAS USED.

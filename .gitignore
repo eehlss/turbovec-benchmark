@@ -1,0 +1,6 @@
+*.npy
+embeddings*
+*.parquet
+.venv/
+venv/
+__pycache__/
